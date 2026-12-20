@@ -633,7 +633,11 @@ function runCode() {
       const statusHtml = passed
         ? `<div class="status-pass">TEST PASSED ✓</div>`
         : `<div class="status-fail">TEST FAILED ✗</div>`;
-      outputBox.innerHTML = statusHtml + "\n" + resultText;
+      const escapedText = resultText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      outputBox.innerHTML = statusHtml + "\n" + escapedText;
       if (passed) markCompleted(activeLesson.id);
     } else {
       outputBox.textContent = resultText;
