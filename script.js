@@ -406,11 +406,19 @@ let activeLesson = lessons[0];
 let solutionVisible = false;
 let hintVisible = false;
 
+function syncThemeButtons(isDark) {
+  const label = isDark ? "Light" : "Dark";
+  ["theme-toggle", "mobile-theme-toggle"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.textContent = label;
+  });
+}
+
 function initTheme() {
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme === "dark") {
     document.body.classList.add("dark");
-    document.getElementById("theme-toggle").textContent = "Light";
+    syncThemeButtons(true);
   }
 }
 
@@ -418,9 +426,38 @@ function toggleTheme() {
   document.body.classList.toggle("dark");
   const isDark = document.body.classList.contains("dark");
   localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-  document.getElementById("theme-toggle").textContent = isDark
-    ? "Light"
-    : "Dark";
+  syncThemeButtons(isDark);
+}
+
+function openSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebar-backdrop");
+  const hamburger = document.getElementById("hamburger-btn");
+  if (!sidebar || !backdrop) return;
+  sidebar.classList.add("open");
+  backdrop.classList.add("show");
+  if (hamburger) hamburger.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function closeSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebar-backdrop");
+  const hamburger = document.getElementById("hamburger-btn");
+  if (!sidebar || !backdrop) return;
+  sidebar.classList.remove("open");
+  backdrop.classList.remove("show");
+  if (hamburger) hamburger.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar && sidebar.classList.contains("open")) {
+    closeSidebar();
+  } else {
+    openSidebar();
+  }
 }
 
 function updateProgress() {
@@ -525,6 +562,7 @@ function selectLesson(lesson) {
 
   updateProgress();
   renderMenu();
+  closeSidebar();
 }
 
 function goPrev() {
@@ -620,6 +658,14 @@ function applySectionDots() {
     }
   });
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeSidebar();
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 768) closeSidebar();
+});
 
 initTheme();
 applySectionDots();

@@ -7,13 +7,41 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <aside class="sidebar">
+    <header class="mobile-header">
+      <button
+        class="hamburger-btn"
+        id="hamburger-btn"
+        onclick="toggleSidebar()"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <span class="mobile-title">JS Playground</span>
+      <button class="theme-btn" id="mobile-theme-toggle" onclick="toggleTheme()">
+        Dark
+      </button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="sidebar-top-row">
           <h1>JS Playground</h1>
-          <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">
-            Dark
-          </button>
+          <div class="sidebar-actions">
+            <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">
+              Dark
+            </button>
+            <button
+              class="sidebar-close-btn"
+              onclick="closeSidebar()"
+              aria-label="Tutup menu navigasi"
+            >
+              ✕
+            </button>
+          </div>
         </div>
         <p>Fundamental & 8 Kyu Drills</p>
         <div class="progress-wrap">
@@ -46,6 +74,12 @@
       <div class="nav-section">Versi Advance (Array, Object, Async)</div>
       <ul class="nav-list" id="menu-advance"></ul>
     </aside>
+
+    <div
+      class="sidebar-backdrop"
+      id="sidebar-backdrop"
+      onclick="closeSidebar()"
+    ></div>
 
     <main class="main-content">
       <span class="badge" id="topic-badge">Fundamental</span>
