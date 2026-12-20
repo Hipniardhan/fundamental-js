@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Fundamental & 8 Kyu Practice</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-top-row">
+          <h1>JS Playground</h1>
+          <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">
+            Dark
+          </button>
+        </div>
+        <p>Fundamental & 8 Kyu Drills</p>
+        <div class="progress-wrap">
+          <div class="progress-text">
+            <span>Latihan Selesai</span>
+            <span id="progress-count">0/0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Cari materi (misal: map, object)..."
+          oninput="renderMenu()"
+        />
+      </div>
+
+      <div class="nav-section">Materi Fundamental</div>
+      <ul class="nav-list" id="menu-materi"></ul>
+
+      <div class="nav-section">Latihan 8 Kyu</div>
+      <ul class="nav-list" id="menu-latihan"></ul>
+
+      <div class="nav-section">Versi Advance (Array, Object, Async)</div>
+      <ul class="nav-list" id="menu-advance"></ul>
+    </aside>
+
+    <main class="main-content">
+      <span class="badge" id="topic-badge">Fundamental</span>
+      <h2 id="topic-title"></h2>
+
+      <div class="explanation-grid">
+        <div class="exp-box">
+          <span class="exp-label">Penjelasan Biasa</span>
+          <p class="exp-text" id="topic-desc"></p>
+        </div>
+        <div class="exp-box smp">
+          <span class="exp-label">Versi Anak SMP (Perumpamaan)</span>
+          <p class="exp-text" id="topic-desc-smp"></p>
+        </div>
+      </div>
+
+      <div class="card" id="example-card">
+        <h3>Contoh Kode</h3>
+        <pre id="topic-example"></pre>
+      </div>
+
+      <div class="card" id="problem-card">
+        <h3>Contoh Soal & Alur Logika</h3>
+        <p class="problem-text" id="topic-problem"></p>
+        <div class="pseudo-box">
+          <span class="pseudo-title">Pseudocode / Langkah Logika</span>
+          <div id="topic-pseudo"></div>
+        </div>
+        <div class="btn-group">
+          <button
+            class="btn btn-secondary"
+            id="toggle-hint-btn"
+            onclick="toggleHint()"
+          >
+            Lihat Hint
+          </button>
+          <button
+            class="btn btn-secondary"
+            id="toggle-solution-btn"
+            onclick="toggleSolution()"
+          >
+            Lihat Penyelesaian
+          </button>
+        </div>
+        <div class="hint-box" id="hint-box"></div>
+        <div class="solution-box" id="solution-box">
+          <p class="solution-note" id="solution-note"></p>
+          <pre id="topic-solution"></pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="editor-heading">Coba Sendiri</h3>
+        <textarea
+          id="code-editor"
+          class="editor-area"
+          spellcheck="false"
+        ></textarea>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runCode()">Run Code</button>
+          <button class="btn btn-secondary" onclick="resetCode()">Reset</button>
+        </div>
+        <div class="output-box" id="output-box">
+          Hasil output akan muncul di sini...
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-secondary" id="prev-btn" onclick="goPrev()">
+          ← Sebelumnya
+        </button>
+        <button class="btn btn-primary" id="next-btn" onclick="goNext()">
+          Selanjutnya →
+        </button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
